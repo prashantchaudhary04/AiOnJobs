@@ -1,0 +1,6 @@
+job_title,industry,salary_in_usd,skills,automationExposure,reskillingMobility,governanceSensitivity,biasExposure,aiComplementarity
+AI Operations Analyst,Technology,22000,"Python|SQL|MLOps|Prompt Evaluation",0.48,0.82,0.46,0.31,0.87
+Customer Support Associate,Services,6800,"CRM|Communication|Escalation Handling|Knowledge Base",0.79,0.54,0.43,0.57,0.38
+Digital Marketing Specialist,Business,12400,"Campaign Analytics|SEO|Content Tools|Growth Experiments",0.56,0.73,0.4,0.34,0.8
+Clinical Documentation Specialist,Healthcare,10900,"Medical Records|Compliance|Clinical Systems|Care Coordination",0.33,0.69,0.5,0.41,0.64
+Warehouse Process Coordinator,Logistics,9100,"Inventory Systems|Safety|Scanning|Operations",0.74,0.58,0.45,0.47,0.42

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Job Impact Lab v2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <div class="hero__topline">
+            <p class="eyebrow">AI Job Impact Lab v2</p>
+            <div class="theme-switcher">
+              <label for="theme-mode">Theme</label>
+              <select id="theme-mode" aria-label="Theme mode">
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
+          </div>
+          <h1>Simulate how AI reshapes jobs, skills, salaries, and hiring fairness.</h1>
+          <p class="hero__lede">
+            Tune adoption, reskilling, and governance in real time to explore how workforce outcomes change across roles.
+          </p>
+        </div>
+        <div class="hero__badge">
+          <span>Live Scenario Engine</span>
+          <strong id="scenario-label">Balanced Transition</strong>
+          <p id="scenario-insight">Balanced investment in AI and worker adaptation creates the healthiest labor-market outcomes.</p>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <aside class="panel controls-panel">
+          <div class="panel__header">
+            <h2>Scenario Controls</h2>
+            <button id="reset-button" class="ghost-button">Reset</button>
+          </div>
+
+          <div class="preset-grid">
+            <button class="preset-button" data-preset="balanced">Balanced</button>
+            <button class="preset-button" data-preset="disruption">Disruption</button>
+            <button class="preset-button" data-preset="upskilling">Upskilling</button>
+            <button class="preset-button" data-preset="regulated">Regulated</button>
+            <button class="preset-button preset-button--wide" data-preset="india">India Demo</button>
+          </div>
+
+          <div class="upload-card">
+            <h3>Dataset Source</h3>
+            <p>Select how the uploaded data should be interpreted by the dashboard.</p>
+            <select id="job-source">
+              <option value="generic">Kaggle / Generic Jobs CSV</option>
+              <option value="onet">O*NET Occupation Export</option>
+            </select>
+            <p id="source-status" class="upload-status">Generic mode maps flexible Kaggle-style job columns.</p>
+          </div>
+
+          <div class="slider-group">
+            <label for="aiAdoption">AI Adoption <span id="aiAdoptionValue">58%</span></label>
+            <input id="aiAdoption" type="range" min="0" max="100" value="58" />
+            <p>Higher adoption raises automation pressure but can also reward AI-complementary roles.</p>
+          </div>
+
+          <div class="slider-group">
+            <label for="reskilling">Reskilling Level <span id="reskillingValue">52%</span></label>
+            <input id="reskilling" type="range" min="0" max="100" value="52" />
+            <p>Stronger upskilling lowers displacement risk and improves salary mobility.</p>
+          </div>
+
+          <div class="slider-group">
+            <label for="governance">Governance Strength <span id="governanceValue">47%</span></label>
+            <input id="governance" type="range" min="0" max="100" value="47" />
+            <p>Better governance reduces hiring bias and smooths AI deployment.</p>
+          </div>
+
+          <div class="upload-card">
+            <h3>Job Dataset Upload</h3>
+            <p>Upload Kaggle or O*NET occupation CSVs with fields such as <code>title</code>, <code>salary</code>, <code>job zone</code>, and <code>skills</code>.</p>
+            <input id="csv-upload" type="file" accept=".csv" />
+            <div class="sample-links">
+              <a href="/samples/kaggle-jobs-sample.csv" download>Sample Kaggle CSV</a>
+              <a href="/samples/onet-jobs-sample.csv" download>Sample O*NET CSV</a>
+            </div>
+            <p id="upload-status" class="upload-status">Using built-in sample jobs.</p>
+          </div>
+
+          <div class="upload-card">
+            <h3>World Bank Context</h3>
+            <p>Upload World Bank indicator CSVs to auto-adjust AI adoption, reskilling, and governance using country-level context.</p>
+            <input id="worldbank-upload" type="file" accept=".csv" />
+            <div class="save-actions">
+              <a class="text-button" href="/samples/worldbank-india-sample.csv" download>Sample World Bank CSV</a>
+              <button id="load-india-context" class="ghost-button" type="button">Load India Demo Context</button>
+            </div>
+            <label class="checkbox-row" for="apply-worldbank">
+              <input id="apply-worldbank" type="checkbox" checked />
+              <span>Apply World Bank context to the scenario</span>
+            </label>
+            <p id="worldbank-status" class="upload-status">No World Bank context loaded.</p>
+          </div>
+
+          <div class="upload-card">
+            <h3>Save Scenario</h3>
+            <p>Store your current settings in the browser and reload them later for demos or comparisons.</p>
+            <input id="scenario-name" type="text" placeholder="Scenario name" />
+            <div class="save-actions">
+              <button id="save-scenario" class="secondary-button" type="button">Save</button>
+              <button id="load-scenario" class="ghost-button" type="button">Load Latest</button>
+            </div>
+            <p id="save-status" class="upload-status">No saved scenario yet.</p>
+          </div>
+
+          <div class="actions">
+            <button id="export-json" class="primary-button">Export JSON</button>
+            <button id="export-csv" class="secondary-button">Export CSV</button>
+          </div>
+        </aside>
+
+        <section class="content">
+          <section class="summary-grid" id="summary-grid"></section>
+
+          <section class="panel context-panel">
+            <div class="panel__header">
+              <h2>Data Source Context</h2>
+              <p>How Kaggle, O*NET, and World Bank inputs are being used right now</p>
+            </div>
+            <div id="dataset-context" class="dataset-context"></div>
+          </section>
+
+          <section class="panel chart-panel">
+            <div class="panel__header">
+              <h2>Market Snapshot</h2>
+              <p>Real-time metrics across the active dataset</p>
+            </div>
+            <div class="chart-grid">
+              <div class="chart-card">
+                <h3>Automation Risk by Job</h3>
+                <div id="automation-chart" class="bar-chart"></div>
+              </div>
+              <div class="chart-card">
+                <h3>Skill Demand vs Salary Change</h3>
+                <div id="scatter-chart" class="scatter-chart"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel compare-panel">
+            <div class="panel__header">
+              <h2>Compare Jobs</h2>
+              <p>Contrast two roles across all simulation outputs</p>
+            </div>
+            <div class="compare-controls">
+              <select id="compare-a"></select>
+              <select id="compare-b"></select>
+            </div>
+            <div id="comparison-results" class="comparison-results"></div>
+          </section>
+
+          <section class="panel ranking-panel">
+            <div class="panel__header">
+              <h2>Insights & Rankings</h2>
+              <p>High-signal takeaways from the current scenario</p>
+            </div>
+            <div id="recommendations" class="recommendations"></div>
+            <div id="rankings" class="rankings"></div>
+          </section>
+
+          <section class="panel table-panel">
+            <div class="panel__header">
+              <h2>Detailed Job Table</h2>
+              <p>Click rows to view role-specific notes and skill shifts</p>
+            </div>
+            <div class="table-toolbar">
+              <input id="search-jobs" type="search" placeholder="Search jobs or skills" />
+              <select id="sector-filter">
+                <option value="all">All sectors</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Job</th>
+                    <th>Sector</th>
+                    <th>Automation Risk</th>
+                    <th>Skill Demand</th>
+                    <th>Salary Change</th>
+                    <th>Bias Score</th>
+                    <th>Projected Salary</th>
+                  </tr>
+                </thead>
+                <tbody id="jobs-table-body"></tbody>
+              </table>
+            </div>
+            <div id="job-detail" class="job-detail empty-state">Select a job to view insights.</div>
+          </section>
+
+          <section class="panel methodology-panel">
+            <div class="panel__header">
+              <h2>Methodology Snapshot</h2>
+              <p>How the simulation interprets AI, reskilling, and governance</p>
+            </div>
+            <div class="methodology-grid">
+              <article class="method-card">
+                <h3>Automation Risk</h3>
+                <p>Increases with AI adoption and task routineness, but falls when worker mobility and reskilling improve.</p>
+              </article>
+              <article class="method-card">
+                <h3>Skill Demand</h3>
+                <p>Rises when jobs can work alongside AI and when training systems help workers shift into higher-value tasks.</p>
+              </article>
+              <article class="method-card">
+                <h3>Hiring Fairness</h3>
+                <p>Bias pressure grows with automated decision-making and falls with stronger governance and review standards.</p>
+              </article>
+              <article class="method-card">
+                <h3>Salary Movement</h3>
+                <p>Pay improves when demand and complementarity beat automation pressure, especially under strong reskilling programs.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

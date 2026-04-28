@@ -1,0 +1,10 @@
+{
+  "name": "ai-job-impact-lab-v2",
+  "version": "1.0.0",
+  "description": "Interactive dashboard that simulates AI's impact on jobs, skills, salaries, and hiring fairness.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "license": "MIT"
+}
