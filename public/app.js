@@ -362,7 +362,11 @@ const elements = {
   jobSource: document.querySelector("#job-source"),
   applyWorldBank: document.querySelector("#apply-worldbank"),
   loadIndiaContext: document.querySelector("#load-india-context"),
-  themeMode: document.querySelector("#theme-mode")
+  themeMode: document.querySelector("#theme-mode"),
+  authorsTrigger: document.querySelector("#authors-trigger"),
+  authorsModal: document.querySelector("#authors-modal"),
+  authorsBackdrop: document.querySelector("#authors-backdrop"),
+  authorsClose: document.querySelector("#authors-close")
 };
 
 const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -384,6 +388,7 @@ function formatSignedPercent(value) {
 }
 
 function resolveTheme(themeMode) {
+  if (themeMode === "ocean" || themeMode === "sunset" || themeMode === "forest") return "light";
   if (themeMode === "dark") return "dark";
   if (themeMode === "light") return "light";
   return systemThemeQuery.matches ? "dark" : "light";
@@ -392,6 +397,7 @@ function resolveTheme(themeMode) {
 function applyTheme(themeMode) {
   state.themeMode = themeMode;
   document.body.dataset.theme = resolveTheme(themeMode);
+  document.body.dataset.accent = themeMode === "ocean" || themeMode === "sunset" || themeMode === "forest" ? themeMode : "default";
   elements.themeMode.value = themeMode;
   localStorage.setItem(storageKeys.themeMode, themeMode);
 }
@@ -837,6 +843,14 @@ function downloadFile(name, content, type) {
   URL.revokeObjectURL(url);
 }
 
+function openAuthorsModal() {
+  elements.authorsModal.hidden = false;
+}
+
+function closeAuthorsModal() {
+  elements.authorsModal.hidden = true;
+}
+
 function saveScenario() {
   const record = {
     name: elements.scenarioName.value.trim() || elements.scenarioLabel.textContent,
@@ -914,6 +928,10 @@ function attachEvents() {
   elements.themeMode.addEventListener("change", () => {
     applyTheme(elements.themeMode.value);
   });
+
+  elements.authorsTrigger.addEventListener("click", openAuthorsModal);
+  elements.authorsClose.addEventListener("click", closeAuthorsModal);
+  elements.authorsBackdrop.addEventListener("click", closeAuthorsModal);
 
   elements.applyWorldBank.addEventListener("change", async () => {
     state.applyWorldBankContext = elements.applyWorldBank.checked;
@@ -1027,6 +1045,12 @@ function attachEvents() {
     elements.worldBankStatus.textContent = "Loaded built-in India World Bank context.";
     await simulate();
   });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !elements.authorsModal.hidden) {
+      closeAuthorsModal();
+    }
+  });
 }
 
 function hydrateSavedScenarioStatus() {
@@ -1042,7 +1066,7 @@ function hydrateSavedScenarioStatus() {
 
 function hydrateTheme() {
   const savedTheme = localStorage.getItem(storageKeys.themeMode);
-  const themeMode = savedTheme === "light" || savedTheme === "dark" || savedTheme === "system" ? savedTheme : "system";
+  const themeMode = ["system", "light", "dark", "ocean", "sunset", "forest"].includes(savedTheme) ? savedTheme : "system";
   applyTheme(themeMode);
 }
 

@@ -24,6 +24,9 @@
                 <option value="system">System</option>
                 <option value="light">Light</option>
                 <option value="dark">Dark</option>
+                <option value="ocean">Ocean</option>
+                <option value="sunset">Sunset</option>
+                <option value="forest">Forest</option>
               </select>
             </div>
           </div>
@@ -31,6 +34,7 @@
           <p class="hero__lede">
             Tune adoption, reskilling, and governance in real time to explore how workforce outcomes change across roles.
           </p>
+          <button id="authors-trigger" class="authors-trigger" type="button">Meet the Authors</button>
         </div>
         <div class="hero__badge">
           <span>Live Scenario Engine</span>
@@ -230,6 +234,45 @@
           </section>
         </section>
       </main>
+    </div>
+
+    <div id="authors-modal" class="authors-modal" hidden>
+      <div id="authors-backdrop" class="authors-modal__backdrop"></div>
+      <div class="authors-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="authors-title">
+        <div class="authors-modal__header">
+          <div>
+            <p class="eyebrow">Project Team</p>
+            <h2 id="authors-title">Authors</h2>
+          </div>
+          <button id="authors-close" class="ghost-button" type="button">Close</button>
+        </div>
+        <div class="authors-grid">
+          <article class="author-card">
+            <img class="author-card__photo" src="/contact-placeholder.svg" alt="Prashant Chaudhary placeholder photo" />
+            <h3>Prashant Chaudhary</h3>
+            <p>Roll No.: 2200270130114</p>
+            <span>Frontend and Backend developer</span>
+          </article>
+          <article class="author-card">
+            <img class="author-card__photo" src="/contact-placeholder.svg" alt="Manav Agarwal placeholder photo" />
+            <h3>Manav Agarwal</h3>
+            <p>Roll No.: 2200270130084</p>
+            <span>Data Cleaner</span>
+          </article>
+          <article class="author-card">
+            <img class="author-card__photo" src="/contact-placeholder.svg" alt="Kishan Verma placeholder photo" />
+            <h3>Kishan Verma</h3>
+            <p>Roll No.: 2200270130076</p>
+            <span>Backend Developer</span>
+          </article>
+          <article class="author-card">
+            <img class="author-card__photo" src="/contact-placeholder.svg" alt="Manthamn Jauhri placeholder photo" />
+            <h3>Manthamn Jauhri</h3>
+            <p>Roll No.: 2200270130087</p>
+            <span>Designer</span>
+          </article>
+        </div>
+      </div>
     </div>
 
     <script src="/app.js"></script>
